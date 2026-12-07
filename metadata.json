@@ -1,0 +1,6 @@
+{
+  "name": "ExchangeLab",
+  "description": "Educational simulated exchange, limit order book matching engine, autonomous trading agents, and quantitative microstructure experiment studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

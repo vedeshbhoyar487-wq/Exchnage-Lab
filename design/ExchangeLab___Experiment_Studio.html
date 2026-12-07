@@ -1,0 +1,390 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiment Studio — ExchangeLab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4337ad18502faa73===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4EDEA3',
+        'on-primary': '#003824',
+        'primary-container': '#10B981',
+        'on-primary-container': '#002113',
+        'secondary': '#7BD0FF',
+        'on-secondary': '#00354A',
+        'secondary-container': '#004C69',
+        'on-secondary-container': '#C4E7FF',
+        'tertiary': '#FFB3AF',
+        'on-tertiary': '#650911',
+        'tertiary-container': '#842225',
+        'on-tertiary-container': '#FFDAD7',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'background': '#0F131D',
+        'on-background': '#DFE2F1',
+        'surface': '#0F131D',
+        'surface-container-lowest': '#0A0E18',
+        'surface-container-low': '#171B26',
+        'surface-container': '#1C1F2A',
+        'surface-container-high': '#262A35',
+        'surface-container-highest': '#313540',
+        'on-surface': '#DFE2F1',
+        'on-surface-variant': '#A8ABB9',
+        'outline': '#5A5E6A',
+        'outline-variant': '#2C303B',
+        'inverse-surface': '#DFE2F1',
+        'inverse-on-surface': '#171B26',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Mona Sans"', 'sans-serif'],
+        'kpi': ['"Source Code Pro"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Mona Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'kpi-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'kpi-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen bg-surface text-on-surface flex">
+
+    <!-- Persistent Left Sidebar -->
+    <aside class="w-60 shrink-0 min-h-screen bg-surface-container-low border-r border-outline-variant flex flex-col justify-between hidden lg:flex">
+      <div class="flex flex-col">
+        <div class="h-14 px-gutter-lg border-b border-outline-variant flex items-center gap-gutter-md">
+          <div class="w-8 h-8 rounded-sm bg-surface-container border border-outline-variant flex items-center justify-center shrink-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 17L9 11L13 14L20 6" stroke="#4EDEA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M16 6H20V10" stroke="#4EDEA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M4 20H20" stroke="#7BD0FF" stroke-width="1.5" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface leading-tight">ExchangeLab</span>
+            <span data-design-text-token="label-sm" class="font-headline text-label-sm text-on-surface-variant">QUANT RESEARCH</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="../overview/Overview.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change font-headline text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../order-book/OrderBook.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change font-headline text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">candlestick_chart</span>
+            <span data-design-text-token="label-lg">Order Book</span>
+          </a>
+          <a href="../market-simulator/MarketSimulator.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change font-headline text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg">Market Simulator</span>
+          </a>
+          <a href="../trading-agents/TradingAgents.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change font-headline text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">smart_toy</span>
+            <span data-design-text-token="label-lg">Trading Agents</span>
+          </a>
+          <a href="../experiment-studio/ExperimentStudio.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm bg-surface-container border border-outline-variant text-primary font-headline text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">science</span>
+            <span data-design-text-token="label-lg">Experiment Studio</span>
+          </a>
+          <a href="../analytics-reports/AnalyticsReports.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change font-headline text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+            <span data-design-text-token="label-lg">Analytics &amp; Reports</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change font-headline text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-headline text-label-sm text-secondary">SIMULATED SANDBOX</span>
+            <span class="inline-block w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Engine v2.4.1 · Seed #409281</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col min-h-screen">
+
+      <!-- Top Navigation Bar -->
+      <header class="h-14 shrink-0 bg-surface-container-low border-b border-outline-variant px-gutter-xl flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" aria-label="Toggle navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-sm bg-surface-container border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu</span>
+          </button>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Experiment Studio</h1>
+          <span data-component-id="badge-simulated" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-secondary font-headline text-label-sm">
+            <span data-design-text-token="label-sm">SIMULATED DATA</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-gutter-lg">
+          <div class="hidden md:flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Simulation running" class="inline-block w-2 h-2 rounded-full bg-primary"></span>
+            <span data-design-text-token="label-sm" class="font-headline text-label-sm text-primary">RUNNING</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Tick 18,420 / 25,000</span>
+          </div>
+
+          <div class="hidden sm:flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container border border-outline-variant">
+            <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">schedule</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">EXL-SIM · CONTINUOUS</span>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+          </button>
+
+          <div class="flex items-center gap-gutter-sm pl-gutter-md border-l border-outline-variant">
+            <div class="w-8 h-8 rounded-sm bg-secondary-container text-on-secondary-container flex items-center justify-center font-headline text-label-sm">
+              <span data-design-text-token="label-sm">EV</span>
+            </div>
+            <div class="hidden xl:flex flex-col">
+              <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface leading-tight">Dr. Elena Vance</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant leading-tight">Quant Researcher</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Example Experiments Preset Strip + Run Action -->
+        <section class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-headline text-label-sm text-secondary uppercase">Research Protocol Presets</span>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button type="button" class="px-gutter-md py-gutter-xs rounded-sm bg-surface-container border border-primary text-primary font-headline text-label-sm">Effect of Market Makers on Liquidity</button>
+                <button type="button" class="px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface font-headline text-label-sm">Large Orders on Market Prices</button>
+                <button type="button" class="px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface font-headline text-label-sm">Strategy Performance Comparison</button>
+                <button type="button" class="px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface font-headline text-label-sm">Matching Engine Throughput</button>
+              </div>
+            </div>
+
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-primary text-on-primary font-headline text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">science</span>
+              <span data-design-text-token="label-lg">Run Experiment</span>
+            </button>
+          </div>
+
+          <!-- Experiment Progress Bar -->
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-headline text-label-sm text-on-surface">Experiment Progress: Batch EXP-042</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">8 / 10 runs complete (80%)</span>
+            </div>
+            <div class="w-full h-2 rounded-sm bg-surface-container overflow-hidden">
+              <div class="h-2 bg-primary w-4/5"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Lab Workspace: Protocol Config (4 cols) + Results & Charts (8 cols) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left: Hypothesis & Parameters (4 cols) -->
+          <article class="lg:col-span-4 bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="border-b border-outline-variant pb-gutter-sm">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Experimental Design</h2>
+            </header>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Experiment Name</span>
+              <input type="text" value="Effect of market makers on liquidity" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Research Question</span>
+              <textarea rows="2" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">How does scaling market maker density from 0 to 12 agents affect mean bid-ask spread and price impact?</textarea>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Hypothesis</span>
+              <textarea rows="2" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">Introducing ≥4 inventory-aware market makers compresses mean spread by &gt;45% and stabilizes volatility.</textarea>
+            </label>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-headline text-label-sm text-on-surface-variant">Experimental Runs</span>
+                <input type="number" value="10" class="w-full px-gutter-sm py-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-headline text-label-sm text-on-surface-variant">Base Random Seed</span>
+                <input type="text" value="409281 (+1/run)" class="w-full px-gutter-sm py-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-headline text-label-sm text-on-surface-variant">MM Sweep Range</span>
+                <input type="text" value="0, 2, 4, 8, 12" class="w-full px-gutter-sm py-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-headline text-label-sm text-on-surface-variant">Ticks per Run</span>
+                <input type="number" value="10000" class="w-full px-gutter-sm py-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+            </div>
+          </article>
+
+          <!-- Right: Comparison Charts, Results Table & Observations (8 cols) -->
+          <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+
+            <!-- Comparison Chart -->
+            <article class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Comparison Chart — Spread Compression vs. Market Maker Count</h2>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Mean bid-ask spread (bps, emerald) &amp; price volatility σ (ice blue) across 10 runs</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">95% CI Shown</span>
+              </header>
+              <div class="bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-md">
+                <svg viewBox="0 0 640 190" class="w-full h-48" role="img" aria-label="Experiment comparison chart">
+                  <line x1="45" y1="25" x2="610" y2="25" stroke="#2C303B" stroke-dasharray="3 3"></line>
+                  <line x1="45" y1="75" x2="610" y2="75" stroke="#2C303B" stroke-dasharray="3 3"></line>
+                  <line x1="45" y1="125" x2="610" y2="125" stroke="#2C303B" stroke-dasharray="3 3"></line>
+                  <text x="38" y="29" fill="#A8ABB9" font-family="Source Code Pro, monospace" font-size="10" text-anchor="end">18 bps</text>
+                  <text x="38" y="79" fill="#A8ABB9" font-family="Source Code Pro, monospace" font-size="10" text-anchor="end">10 bps</text>
+                  <text x="38" y="129" fill="#A8ABB9" font-family="Source Code Pro, monospace" font-size="10" text-anchor="end">2 bps</text>
+                  <!-- Spread Compression Curve -->
+                  <path d="M60 32 L190 78 L320 112 L460 124 L590 128" fill="none" stroke="#4EDEA3" stroke-width="2.5"></path>
+                  <circle cx="60" cy="32" r="4" fill="#4EDEA3"></circle>
+                  <circle cx="190" cy="78" r="4" fill="#4EDEA3"></circle>
+                  <circle cx="320" cy="112" r="4" fill="#4EDEA3"></circle>
+                  <circle cx="460" cy="124" r="4" fill="#4EDEA3"></circle>
+                  <circle cx="590" cy="128" r="4" fill="#4EDEA3"></circle>
+                  <!-- Volatility Curve -->
+                  <path d="M60 52 L190 86 L320 102 L460 110 L590 114" fill="none" stroke="#7BD0FF" stroke-width="1.75" stroke-dasharray="4 3"></path>
+                  <text x="55" y="168" fill="#A8ABB9" font-family="Source Code Pro, monospace" font-size="10">0 MMs</text>
+                  <text x="180" y="168" fill="#A8ABB9" font-family="Source Code Pro, monospace" font-size="10">2 MMs</text>
+                  <text x="310" y="168" fill="#A8ABB9" font-family="Source Code Pro, monospace" font-size="10">4 MMs</text>
+                  <text x="450" y="168" fill="#A8ABB9" font-family="Source Code Pro, monospace" font-size="10">8 MMs</text>
+                  <text x="575" y="168" fill="#A8ABB9" font-family="Source Code Pro, monospace" font-size="10">12 MMs</text>
+                </svg>
+              </div>
+            </article>
+
+            <!-- Results Table -->
+            <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto bg-surface-container-low border border-outline-variant rounded">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant bg-surface-container">
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-headline text-label-sm text-on-surface-variant uppercase"><span data-design-text-token="label-sm">Config</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-headline text-label-sm text-on-surface-variant uppercase text-right"><span data-design-text-token="label-sm">Mean Spread</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-headline text-label-sm text-on-surface-variant uppercase text-right"><span data-design-text-token="label-sm">Volatility σ</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-headline text-label-sm text-on-surface-variant uppercase text-right"><span data-design-text-token="label-sm">Fill Rate</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-headline text-label-sm text-on-surface-variant uppercase text-right"><span data-design-text-token="label-sm">Match Latency</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                  <tr class="hover:bg-surface-container transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface"><span data-design-text-token="mono-md">0 Market Makers (Baseline)</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-tertiary tabular-nums text-right"><span data-design-text-token="mono-md">17.4 bps</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface tabular-nums text-right"><span data-design-text-token="mono-md">3.42%</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface tabular-nums text-right"><span data-design-text-token="mono-md">38.1%</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface-variant tabular-nums text-right"><span data-design-text-token="mono-md">0.28 ms</span></td>
+                  </tr>
+                  <tr class="hover:bg-surface-container transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface"><span data-design-text-token="mono-md">4 Market Makers</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-primary tabular-nums text-right"><span data-design-text-token="mono-md">4.6 bps</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface tabular-nums text-right"><span data-design-text-token="mono-md">1.96%</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface tabular-nums text-right"><span data-design-text-token="mono-md">76.4%</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface-variant tabular-nums text-right"><span data-design-text-token="mono-md">0.39 ms</span></td>
+                  </tr>
+                  <tr class="hover:bg-surface-container transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface"><span data-design-text-token="mono-md">8 Market Makers</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-primary tabular-nums text-right"><span data-design-text-token="mono-md">2.6 bps</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface tabular-nums text-right"><span data-design-text-token="mono-md">1.71%</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface tabular-nums text-right"><span data-design-text-token="mono-md">89.2%</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface-variant tabular-nums text-right"><span data-design-text-token="mono-md">0.46 ms</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Observations & Conclusions -->
+            <article class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Observations &amp; Conclusions</h2>
+                <span data-design-text-token="label-sm" class="font-headline text-label-sm text-primary">HYPOTHESIS SUPPORTED</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Adding 4 inventory-aware market makers compressed mean simulated bid-ask spread by 73.6% (from 17.4 bps to 4.6 bps, p &lt; 0.001) and reduced realized volatility from 3.42% to 1.96%. Marginal spread gains diminish beyond 8 market makers while matching engine latency rises slightly (+0.07 ms) due to higher quote-update volume.
+              </p>
+            </article>
+
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

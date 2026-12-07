@@ -1,0 +1,43 @@
+Build ExchangeLab into a fully functional, interactive web application using the seven screens and visual designs exported from Google Stitch.
+Preserve the existing UI design as closely as possible, including its dark fintech theme, sidebar navigation, typography, charts, tables, spacing and colors.
+Functional requirements:
+
+
+Implement working navigation between all seven screens.
+
+Build an interactive simulated exchange with a limit order book.
+
+Implement a matching engine using price-time priority.
+
+Support buy orders, sell orders, order cancellation, partial fills and completed trades.
+
+Add Random Trader, Market Maker and Momentum Trader agents.
+
+Make Start, Pause, Resume and Stop simulation controls functional.
+
+Update order book, prices, volume, trades and charts dynamically.
+
+Build an Experiment Studio that allows users to configure and run repeatable experiments.
+
+Add analytics for spread, volume, volatility, VWAP and simulated profit/loss.
+
+Add sample data and clearly label all simulated market data.
+Important:
+
+
+This is an educational market simulator, NOT a real trading platform.
+
+Do not connect to real stock exchanges or process real money.
+
+Implement actual functionality, not just buttons that look clickable.
+
+Keep the code modular and maintainable.
+
+Include error handling and input validation.
+
+Test the main user interactions and fix build errors.
+
+Make the application responsive on desktop and mobile.
+
+Do not redesign the existing screens unnecessarily.
+First inspect all exported Stitch screens, then implement the application systematically. Do not omit any of the seven screens. You can hotlink images from the html
